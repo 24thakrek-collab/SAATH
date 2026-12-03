@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ShieldCheck, HeartPulse, CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
+import { X, Sparkles, ShieldCheck, HeartPulse, CheckCircle2, ArrowRight, ArrowLeft, Key } from 'lucide-react';
 
 interface HowToUseModalProps {
   isOpen: boolean;
@@ -15,7 +15,7 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
     {
       title: "Step 1: Daily Mood Check-In",
       subtitle: "Understand how you are feeling each day",
-      desc: "Start your day by logging your mood (Happy, Calm, Stressed, Lonely, Anxious) and adding a private note. SAATH keeps track of your emotional journey to provide personalized wellness insights and gentle reminders.",
+      desc: "Start your day by logging your mood (Happy, Calm, Stressed, Lonely, Anxious) and adding a private note. SAATH keeps track of your emotional journey to provide personalized wellness insights.",
       icon: HeartPulse,
       color: "text-teal-400 bg-teal-500/10 border-teal-500/30"
     },
@@ -62,7 +62,7 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
         </div>
 
         {/* Interactive Step Card */}
-        <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-8 space-y-4 shadow-inner">
+        <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-6 space-y-4 shadow-inner">
           <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${current.color} shadow-lg`}>
             <Icon className="w-7 h-7" />
           </div>
@@ -71,6 +71,28 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
             <h3 className="text-lg font-bold text-white mb-1">{current.title}</h3>
             <p className="text-xs font-semibold text-teal-400 mb-3">{current.subtitle}</p>
             <p className="text-sm text-slate-300 leading-relaxed">{current.desc}</p>
+          </div>
+        </div>
+
+        {/* Sample Credentials Helper Box */}
+        <div className="bg-slate-950/80 border border-teal-500/30 rounded-2xl p-4 mb-6 space-y-2">
+          <div className="flex items-center space-x-2 text-xs font-bold text-teal-300">
+            <Key className="w-4 h-4 text-teal-400" />
+            <span>Sample Credentials for Testing (Demo IDs):</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-300">
+            <div className="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span className="text-teal-400 font-semibold block">Student</span>
+              <span>aarav.sharma@hostel.edu.in</span>
+            </div>
+            <div className="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span className="text-indigo-400 font-semibold block">Counsellor</span>
+              <span>ananya.sen@hostel.edu.in</span>
+            </div>
+            <div className="bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <span className="text-purple-400 font-semibold block">Warden</span>
+              <span>warden.admin@hostel.edu.in</span>
+            </div>
           </div>
         </div>
 
